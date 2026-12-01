@@ -79,6 +79,15 @@ const statusLabels = {
   concluido: 'Concluído',
 };
 
+const dateFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
+const requestDateFormat = new Intl.DateTimeFormat('pt-PT', {
+  ...dateFormatOptions,
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Europe/Lisbon',
+});
+const eventDateFormat = new Intl.DateTimeFormat('pt-PT', { ...dateFormatOptions, timeZone: 'UTC' });
+
 const fields = {
   packages: [
     ['name', 'Nome'],
@@ -247,12 +256,6 @@ const ReservationsPanel = ({ leads = [], onReload }) => {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  const sortedLeads = [...leads].sort((a, b) => {
-    const dateA = a.event_date || '9999-12-31';
-    const dateB = b.event_date || '9999-12-31';
-    return dateA.localeCompare(dateB) || new Date(b.created_at) - new Date(a.created_at);
-  });
-
   const updateStatus = async (lead, status) => {
     setError('');
     setNotice('');
@@ -282,7 +285,7 @@ const ReservationsPanel = ({ leads = [], onReload }) => {
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
-  const byDate = sortedLeads.reduce((acc, lead) => {
+  const byDate = leads.reduce((acc, lead) => {
     const key = lead.event_date || 'Sem data';
     acc[key] = acc[key] || [];
     acc[key].push(lead);
@@ -298,8 +301,8 @@ const ReservationsPanel = ({ leads = [], onReload }) => {
         <CardContent className="space-y-4">
           {error && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
           {notice && <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">{notice}</p>}
-          {sortedLeads.length === 0 && <p className="text-gray-600">Ainda não existem pré-reservas.</p>}
-          {sortedLeads.map((lead) => (
+          {leads.length === 0 && <p className="text-gray-600">Ainda não existem pré-reservas.</p>}
+          {leads.map((lead) => (
             <div key={lead.id} className="rounded-xl border bg-white p-4">
               <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div>
@@ -307,9 +310,20 @@ const ReservationsPanel = ({ leads = [], onReload }) => {
                     <h3 className="font-bold text-gray-900">{lead.parent_name}</h3>
                     <Badge variant="secondary">{statusLabels[lead.status] || lead.status}</Badge>
                   </div>
-                  <p className="mt-1 text-sm text-gray-600">
-                    {lead.event_date || 'Sem data'} · {lead.event_time || 'Sem horário'} · {lead.package_name || 'Sem pacote'}
-                  </p>
+                  <dl className="mt-2 space-y-1 text-sm text-gray-600">
+                    <div className="flex flex-wrap gap-x-2">
+                      <dt className="font-semibold text-gray-800">Data do pedido</dt>
+                      <dd>{lead.created_at ? <time dateTime={lead.created_at}>{requestDateFormat.format(new Date(lead.created_at))}</time> : 'Sem data registada'}</dd>
+                    </div>
+                    <div className="flex flex-wrap gap-x-2">
+                      <dt className="font-semibold text-gray-800">Data pretendida para a festa</dt>
+                      <dd>
+                        {lead.event_date ? <time dateTime={lead.event_date}>{eventDateFormat.format(new Date(lead.event_date))}</time> : 'Sem data definida'}
+                        {' · '}{lead.event_time || 'Sem horário'}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-1 text-sm text-gray-600">{lead.package_name || 'Sem pacote'}</p>
                   <p className="mt-1 text-sm text-gray-600">
                     {lead.phone}{lead.email ? ` · ${lead.email}` : ''}
                   </p>
@@ -341,7 +355,7 @@ const ReservationsPanel = ({ leads = [], onReload }) => {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {Object.entries(byDate).map(([date, dateLeads]) => (
+          {Object.entries(byDate).sort(([a], [b]) => a.localeCompare(b)).map(([date, dateLeads]) => (
             <div key={date} className="rounded-lg border bg-white p-3">
               <p className="font-bold text-gray-900">{date}</p>
               <div className="mt-2 space-y-2">
@@ -825,7 +839,11 @@ const Admin = () => {
     setError('');
     try {
       const nextContent = await fetchAdminContent();
-      const leadsResult = await supabase.from('reservation_leads').select('*').order('created_at', { ascending: false });
+      const leadsResult = await supabase
+        .from('reservation_leads')
+        .select('*')
+        .order('created_at', { ascending: false, nullsFirst: false })
+        .order('id', { ascending: false });
       setContent(nextContent);
       if (leadsResult.error) {
         setReservationLeads([]);
