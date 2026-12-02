@@ -90,32 +90,32 @@ export const foodOptions = [
 export const galleryImages = [
   { 
     id: 1, 
-    src: "/gallery/piscina-bolas-turquesa.jpg", 
-    alt: "Crianças brincando na piscina de bolas", 
+    src: "/gallery/playground-interior.jpg",
+    alt: "Playground interior com escorrega e piscina de bolas", 
     category: "Espaço & Crianças felizes" 
   },
   { 
     id: 2, 
-    src: "/gallery/cozinha-brincar.jpg", 
-    alt: "Crianças brincando na cozinha de brincar", 
+    src: "/gallery/sala-de-festas.jpg",
+    alt: "Vista da sala de festas com mesas e playground", 
     category: "Espaço & Crianças felizes" 
   },
   { 
     id: 3, 
-    src: "/gallery/festa-aniversario.jpg", 
-    alt: "Festa de aniversário com bolo", 
+    src: "/gallery/zona-de-mesas.jpg",
+    alt: "Zona de mesas e cadeiras do Espaço Girafinha", 
     category: "Espaço & Crianças felizes" 
   },
    { 
     id: 4, 
-    src: "/gallery/castelo-insuflavel.jpg", 
-    alt: "Crianças brincando no castelo insuflável", 
+    src: "/gallery/cozinha-de-brincar.jpg",
+    alt: "Criança de costas a brincar na cozinha de faz de conta", 
     category: "Espaço & Crianças felizes" 
   },
   { 
     id: 5, 
-    src: "/gallery/piscina-bolas-amarela.jpg", 
-    alt: "Criança feliz na piscina de bolas", 
+    src: "/gallery/circuito-de-obstaculos.jpg",
+    alt: "Criança de costas no circuito de obstáculos do playground", 
     category: "Espaço & Crianças felizes" 
   },
  

@@ -40,9 +40,9 @@ const Hero = () => (
       <div className="relative mx-auto w-full max-w-[530px]">
         <div aria-hidden="true" className="absolute -inset-2 rotate-[2deg] rounded-[2rem] bg-[#F5D7DF] md:-inset-5 md:rounded-[2.7rem]" />
         <img
-          src="/hero-party.jpg"
-          alt="Espaço Girafinha preparado para uma festa infantil"
-          className="relative h-[250px] w-full rounded-[1.8rem] sm:h-[350px] sm:rounded-[2.4rem] object-cover shadow-xl shadow-[#29423D]/10 md:h-[520px]"
+          src="/gallery/sala-e-playground.jpg"
+          alt="Sala do Espaço Girafinha com mesas, zona de jogos e playground interior"
+          className="relative h-[250px] w-full rounded-[1.8rem] sm:h-[350px] sm:rounded-[2.4rem] object-cover object-[center_66%] shadow-xl shadow-[#29423D]/10 md:h-[520px]"
           fetchPriority="high"
         />
         <div className="absolute -bottom-5 left-5 right-5 hidden items-center justify-center rounded-2xl md:flex border border-white bg-[#FFF9ED] px-5 py-4 text-center shadow-md md:left-8 md:right-8">
